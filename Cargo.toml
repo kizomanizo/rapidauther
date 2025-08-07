@@ -1,0 +1,74 @@
+[package]
+name = "rapidauther"
+version = "0.1.0"
+edition = "2021"
+authors = ["Your Name <your.email@example.com>"]
+description = "A comprehensive role-based authentication API built with Rust and Actix-web"
+license = "MIT"
+repository = "https://github.com/yourusername/rapidauther"
+keywords = ["authentication", "authorization", "api", "rust", "actix-web"]
+categories = ["web-programming", "authentication"]
+
+[dependencies]
+# Web framework
+actix-web = "4.4"
+actix-rt = "2.9"
+
+# Database
+sqlx = { version = "0.7", features = [
+  "runtime-tokio-rustls",
+  "postgres",
+  "chrono",
+  "uuid",
+] }
+tokio = { version = "1.35", features = ["full"] }
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# Authentication & Security
+jsonwebtoken = "9.2"
+bcrypt = "0.15"
+uuid = { version = "1.6", features = ["v4", "serde"] }
+
+# Environment variables
+dotenv = "0.15"
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Error handling
+anyhow = "1.0"
+thiserror = "1.0"
+futures-util = "0.3"
+
+# Validation
+validator = { version = "0.16", features = ["derive"] }
+
+# CORS
+actix-cors = "0.6"
+
+# Configuration
+config = "0.14"
+
+# Time handling
+chrono = { version = "0.4", features = ["serde"] }
+
+# HTTP client for testing
+reqwest = { version = "0.11", features = ["json"], optional = true }
+
+[dev-dependencies]
+reqwest = { version = "0.11", features = ["json"] }
+tokio-test = "0.4"
+
+[[bin]]
+name = "rapidauther"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
